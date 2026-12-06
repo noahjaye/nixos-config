@@ -82,7 +82,11 @@ in
     overrideConfig = true;
     session.sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
     workspace.wallpaper = "${config.home.homeDirectory}/wallpapers/delysium.jpg";
-    configFile.kwinrc.Plugins.quadrantfocusEnabled = true;
+    configFile = {
+      kwinrc.Plugins.quadrantfocusEnabled = true;
+      "kdeglobals"."KDE"."AnimationDurationFactor" = 0;
+      "kwinrc"."Plugins"."kwin4_effect_maximizeEnabled" = false;
+    };
     kwin = {
       effects = {
         desktopSwitching.animation = "off";
@@ -199,6 +203,7 @@ in
       "Focus Top Right Pane" = "Alt+O";
       "Focus Bottom Left Pane" = "Alt+J";
       "Focus Bottom Right Pane" = "Alt+K";
+      "Window Fullscreen" = "Alt+H";
     };
     hotkeys.commands."konsole-nixos" = {
       name = "Konsole in /etc/nixos";
