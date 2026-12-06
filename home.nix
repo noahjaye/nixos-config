@@ -30,7 +30,6 @@ in
     wl-clipboard
     complete-alias
     comic-mono
-    gcc
     nixfmt
     perf
     # the new age
@@ -39,6 +38,8 @@ in
     xxd
     ripgrep
     fd
+    file
+    kdePackages.kruler
     (writeShellApplication {
       name = "catc";
       runtimeInputs = [
@@ -47,6 +48,12 @@ in
       ];
       text = ''
         cat "$@" | wl-copy
+      '';
+    })
+    (writeShellApplication {
+      name = "rgb";
+      text = ''
+        rg "$@" | bat
       '';
     })
     (writeShellApplication {
@@ -65,6 +72,15 @@ in
       name = "gitscan";
       text = builtins.readFile ./programs/scripts/gitscan.sh;
     })
-
+    (writeShellApplication {
+      name = "rgz";
+      runtimeInputs = [
+        ripgrep
+        gawk
+        fzf
+        bat
+      ];
+      text = builtins.readFile ./programs/scripts/rgz.sh;
+    })
   ];
 }
