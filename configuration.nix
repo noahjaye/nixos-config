@@ -8,6 +8,7 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ./systemd/obsidian-committer
   ];
 
   home-manager.useUserPackages = true;
@@ -145,6 +146,7 @@
     pkgs.man-pages-posix
     usbutils
     htop
+    gh
     #dual-boot things
     # efibootmgr
   ];

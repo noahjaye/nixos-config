@@ -39,8 +39,6 @@ let
 
     konsole --separate --profile nix-term --title nix-term --workdir /etc/nixos &
 
-    kate /etc/nixos/flake.nix /etc/nixos/configuration.nix /etc/nixos/home.nix
-
     powerprofilesctl set power-saver
   '';
 in

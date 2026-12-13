@@ -70,8 +70,8 @@ let
         }) geom
       )
       // lib.optionalAttrs maximize {
-        maximizehoriz = true;
-        maximizevert = true;
+        maximizehoriz = { value = true; apply = "initially"; };
+        maximizevert = { value = true; apply = "initially"; };
       };
     };
 
@@ -182,14 +182,8 @@ in
         class = "org.kde.konsole";
         title = "nix-term";
         desktop = "Desktop_4";
-        geom = left;
+	geom = left;
       }) # force = true; })
-      (mk {
-        description = "Nix: kate";
-        class = "org.kde.kate";
-        desktop = "Desktop_4";
-        geom = right;
-      })
     ];
 
     shortcuts.kwin = {

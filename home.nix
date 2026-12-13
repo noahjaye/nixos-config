@@ -40,6 +40,7 @@ in
     fd
     file
     kdePackages.kruler
+    wget
     (writeShellApplication {
       name = "catc";
       runtimeInputs = [
@@ -85,11 +86,12 @@ in
     (writeShellApplication {
       name = "gpr";
       runtimeInputs = [
+        gh
         git
       ];
       text = ''
-        git fetch origin "pull/$1/head:pr-$1" && git switch "pr-$1";
+        gh pr checkout "''${1:?usage: gpr <pr-number>}"
       '';
-      })
+    })
   ];
 }

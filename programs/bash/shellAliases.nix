@@ -42,6 +42,7 @@ in
   cb = "zoom cargo build";
   cr = "zoom cargo run";
   cbr = "zoom cargo build --release";
+  ck  = "zoom cargo check";
   #wlclip
   p = "pwd | wl-copy";
   P = ''cd "$(wp)"'';

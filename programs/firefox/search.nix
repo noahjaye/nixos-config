@@ -181,5 +181,18 @@
       #           icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
       definedAliases = [ "@rs" ];
     };
+    genius-lyrics = {
+      name = "Lyrics";
+      urls = [{
+        template = "https://genius.com/search";
+        params = [
+          {
+            name = "q";
+            value = "{searchTerms}";
+          }
+        ];
+      }];
+      definedAliases = [ "@ly" ];
+    };
   };
 }
