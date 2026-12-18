@@ -1,5 +1,11 @@
-rg --color=always --line-number --no-heading --sort path \
-   --field-match-separator '\t' "$@" |
+{
+	if [ -t 0 ]; then
+	rg --color=always --line-number --no-heading --sort path \
+   --field-match-separator '\t' "$@"
+   	else 
+	  cat
+	fi
+} |
   awk '
     BEGIN {
       FS = "\t"
@@ -32,6 +38,8 @@ rg --color=always --line-number --no-heading --sort path \
       prev = path
     }
   ' |
-  fzf --ansi --delimiter '\t' --with-nth 3 \
-      --preview 'bat --color=always --style=header,numbers --highlight-line {2} {1}' \
-      --preview-window 'right,70%,wrap,+{2}/3' || true
+fzf --ansi --delimiter '\t' --with-nth 3 --layout=reverse-list \
+    --preview 'bat --color=always --style=numbers --highlight-line {2} {1}' \
+    --preview-window 'right,70%,wrap,border-top,+{2}/3' \
+    --preview-label-pos 2 \
+    --bind 'focus:transform-preview-label:echo " {1} "' || true

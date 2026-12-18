@@ -48,7 +48,7 @@ in
         wl-clipboard
       ];
       text = ''
-        cat "$@" | wl-copy
+        cat "$@" | wl-copy -t text/plain
       '';
     })
     (writeShellApplication {

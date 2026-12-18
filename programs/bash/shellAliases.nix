@@ -37,7 +37,8 @@ in
   rg = "rg --color=always -i -n --heading";
   rgg = "command rg";
   fz = "fzf --ansi";
-  rgzn = "rgz --hidden --no-ignore";
+  rgznh = "rgz --hidden --no-ignore";
+  tbat = "tee | bat";
   #rusty
   cb = "zoom cargo build";
   cr = "zoom cargo run";

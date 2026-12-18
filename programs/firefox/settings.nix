@@ -17,6 +17,7 @@
   # privacy
   "privacy.resistFingerprinting" = true;
   "privacy.clearOnShutdown_v2.formdata" = true;
+  "privacy.resistFingerprinting.exemptedDomains" = "*.zoom.us,*.zoom.com, *.teams.cloud.microsoft, *.teams.microsoft.us";
 
   # urlbarsearch
   "browser.search.suggest.enabled" = false;
