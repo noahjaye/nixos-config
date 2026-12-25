@@ -33,7 +33,6 @@ in
     nixfmt
     perf
     # the new age
-    uv
     hexyl
     xxd
     ripgrep
@@ -41,6 +40,9 @@ in
     file
     kdePackages.kruler
     wget
+    freshrss
+    ncdu
+    glow
     (writeShellApplication {
       name = "catc";
       runtimeInputs = [
